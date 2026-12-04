@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Đề Luyện Tập Online Ôn Kiểm Tra Cuối Kỳ 1 - GV Đặng Thanh Bình</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-exam {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-connected {
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      background-color: #16a34a;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    h1.exam-title {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 12px 0;
+      color: var(--text-main);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      display: block;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .rules-box {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .rules-title {
+      font-weight: 800;
+      color: var(--warning);
+      font-size: 14px;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #78350f;
+    }
+
+    .rules-list li {
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-label span {
+      color: var(--danger);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .sticky-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .student-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48%;
+    }
+
+    .timer-pill {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.safe {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #bfdbfe;
+    }
+
+    .cheat-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .nav-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .passage-instruction {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .passage-heading {
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      margin: 8px 0 12px 0;
+      font-size: 16px;
+    }
+
+    .blank-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: 105px;
+    }
+
+    .q-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      min-height: 52px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      font-size: 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .sync-status {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .review-item {
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    .review-item.correct {
+      border-left: 5px solid #16a34a;
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid #dc2626;
+    }
+
+    .explanation-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #334155;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast-warning {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #991b1b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH 1: ĐĂNG NHẬP & QUY ĐỊNH -->
+  <div id="start-screen" class="container">
+    <div class="card">
+      <div class="badge-group">
+        <span class="badge-exam">ĐỀ LUYỆN TẬP ONLINE ÔN KIỂM TRA CUỐI KỲ 1</span>
+        <span class="badge-connected"><span class="dot-live"></span> Đã kết nối bảng điểm GV - ĐẶNG THANH BÌNH</span>
+      </div>
+
+      <h1 class="exam-title">Đề Ôn Tập Từ Vựng & Ngữ Pháp Tiếng Anh THPT (Reading Cloze Test)</h1>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Thời gian</span>
+          <span class="meta-value">15 PHÚT</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Số lượng</span>
+          <span class="meta-value">10 CÂU</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Thang điểm</span>
+          <span class="meta-value">10 ĐIỂM</span>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-title">⚠️ Quy định phòng thi trực tuyến</div>
+        <ul class="rules-list">
+          <li><strong>Đồng hồ thời gian thực:</strong> Đếm ngược liên tục 15 phút cho 10 câu và tự động nộp bài khi hết giờ.</li>
+          <li><strong>Tự động lưu nháp:</strong> Toàn bộ đáp án đã chọn được lưu tự động ngay cả khi tải lại trang hoặc mất mạng tạm thời.</li>
+          <li><strong>Giám sát chống gian lận:</strong> Hệ thống tự động ghi nhận số lần học sinh thoát ứng dụng hoặc chuyển sang tab/cửa sổ khác và gửi kèm vào bảng điểm của giáo viên.</li>
+        </ul>
+      </div>
+
+      <form id="student-form">
+        <div class="form-group">
+          <label class="form-label" for="student-name">Họ và Tên học sinh <span>*</span></label>
+          <input type="text" id="student-name" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="student-class">Lớp <span>*</span></label>
+          <input type="text" id="student-class" class="form-input" placeholder="Ví dụ: 12A5" required />
+        </div>
+
+        <button type="submit" class="btn-primary">LƯU THÔNG TIN & VÀO THI</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: LÀM BÀI THI MOBILE-FIRST -->
+  <div id="exam-screen" class="hidden">
+    <div class="sticky-header">
+      <div class="sticky-inner">
+        <div class="top-bar">
+          <div class="student-tag" id="display-student-info">HS: ...</div>
+          <div class="cheat-badge" id="leave-counter">Rời màn hình: 0</div>
+          <div class="timer-pill safe" id="timer-display">15:00</div>
+        </div>
+        <div class="nav-grid" id="question-nav"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ĐOẠN VĂN 1 (CÂU 1 - 5) -->
+      <div class="card">
+        <div class="passage-instruction">
+          Read the following advertisement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 5.
+        </div>
+        <div class="passage-box">
+          <div class="passage-heading">JOIN OUR GREEN CAMPUS INITIATIVE!</div>
+          Every year, plastic waste <span class="blank-tag">(1) _______</span> serious harm to local wildlife and our shared natural environment. Next Saturday, our youth club members <span class="blank-tag">(2) _______</span> a community clean-up event at the city park because we have already prepared all the necessary tools. We strongly encourage every student <span class="blank-tag">(3) _______</span> a green lifestyle by reducing single-use plastics and sorting household rubbish daily. Turning off unused lights and walking to school are simple habits that effectively cut down your <span class="blank-tag">(4) _______</span>. During the campaign, volunteers will also install new <span class="blank-tag">(5) _______</span> across all school corridors to make waste collection much easier. Together, we can ensure the long-term protection of our planet for future generations. Register at the student office before Friday to receive your free reusable bottle!
+        </div>
+        <div id="questions-part-1"></div>
+      </div>
+
+      <!-- ĐOẠN VĂN 2 (CÂU 6 - 10) -->
+      <div class="card">
+        <div class="passage-instruction">
+          Read the following school announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 6 to 10.
+        </div>
+        <div class="passage-box">
+          <div class="passage-heading">ANNOUNCEMENT: ANNUAL SCHOOL CHARITY FAIR</div>
+          The Youth Union is excited to announce our Annual Charity Fair, which <span class="blank-tag">(6) _______</span> every November to support disadvantaged children in remote mountainous areas. Last year, our students successfully <span class="blank-tag">(7) _______</span> over twenty million dong to buy warm clothes and textbooks for local orphans. This meaningful event always receives so <span class="blank-tag">(8) _______</span> generosity and enthusiasm from teachers, parents, and students across the school. This year, we encourage all classes to participate <span class="blank-tag">(9) _______</span> exciting activities, including selling handmade crafts, used books, and traditional food. Dedicated volunteers will also <span class="blank-tag">(10) _______</span> free meals and school supplies to needy families in our community. Joining this charitable project helps you boost your confidence and develop essential life skills. Please register with your class monitor before Friday to make a positive difference!
+        </div>
+        <div id="questions-part-2"></div>
+      </div>
+
+      <button type="button" id="submit-exam-btn" class="btn-primary" style="margin-bottom: 32px;">
+        NỘP BÀI & XEM KẾT QUẢ
+      </button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 3: KẾT QUẢ & GIẢI THÍCH CHI TIẾT -->
+  <div id="result-screen" class="container hidden">
+    <div class="score-hero">
+      <div style="font-size: 14px; opacity: 0.9; font-weight: 700;">KẾT QUẢ BÀI LÀM</div>
+      <div class="score-big" id="final-score">0.0</div>
+      <div id="final-summary" style="font-size: 15px; font-weight: 600;">Đúng 0/10 câu | Rời màn hình: 0 lần</div>
+      <div class="sync-status" id="sync-status">⏳ Đang gửi điểm về bảng điểm GV Đặng Thanh Bình...</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top: 0; font-size: 18px; color: var(--primary-dark);">📋 Đáp án & Giải thích chi tiết từng câu</h2>
+      <div id="review-container"></div>
+      <button type="button" id="reset-exam-btn" class="btn-primary" style="background: #475569; margin-top: 12px;">
+        LÀM LẠI BÀI MỚI (XÓA NHÁP CŨ)
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-warning" class="toast-warning hidden"></div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzXjky7nTgnGrJkXONFmqmMzGKRaUXLbEXvOJkQqpza2YV0HhimlmTS3SpoXRGh8_8z/exec";
+    const STORAGE_KEY = "EXAM_DTB_CK1_DRAFT_V2";
+    const EXAM_DURATION_SECONDS = 15 * 60;
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        part: 1,
+        options: { A: "is causing", B: "causes", C: "has caused", D: "caused" },
+        correct: "B",
+        explanation: "Dấu hiệu 'Every year' diễn tả sự thật hiển nhiên, hành động lặp lại ở hiện tại -> dùng thì Hiện tại đơn. Chủ ngữ 'plastic waste' (không đếm được) chia số ít là 'causes'."
+      },
+      {
+        id: 2,
+        part: 1,
+        options: { A: "will organize", B: "is organizing", C: "will be organizing", D: "are going to organize" },
+        correct: "D",
+        explanation: "Mệnh đề sau có 'because we have already prepared all the necessary tools' (đã chuẩn bị sẵn dụng cụ) -> dự định có kế hoạch và cơ sở rõ ràng -> dùng 'be going to V'. Chủ ngữ 'members' số nhiều chọn 'are going to organize'."
+      },
+      {
+        id: 3,
+        part: 1,
+        options: { A: "to adopt", B: "adopt", C: "adopting", D: "adopted" },
+        correct: "A",
+        explanation: "Cấu trúc: encourage somebody + to V (khuyến khích ai đó làm gì) -> chọn 'to adopt'."
+      },
+      {
+        id: 4,
+        part: 1,
+        options: { A: "public transport", B: "electrical appliance", C: "carbon footprint", D: "chemical waste" },
+        correct: "C",
+        explanation: "Tắt đèn khi không dùng và đi bộ đến trường giúp cắt giảm lượng khí thải carbon ('carbon footprint')."
+      },
+      {
+        id: 5,
+        part: 1,
+        options: { A: "eco-friendly recycling bins", B: "recycling eco-friendly bins", C: "bins eco-friendly recycling", D: "eco-friendly bins recycling" },
+        correct: "A",
+        explanation: "Trật tự cụm danh từ: Tính từ (eco-friendly) + Danh từ phụ chỉ chức năng (recycling) + Danh từ chính (bins) -> 'eco-friendly recycling bins'."
+      },
+      {
+        id: 6,
+        part: 2,
+        options: { A: "holds", B: "is held", C: "was held", D: "has held" },
+        correct: "B",
+        explanation: "Đại từ quan hệ 'which' thay thế cho 'our Annual Charity Fair' (vật) và có dấu hiệu 'every November' -> dùng câu bị động thì Hiện tại đơn: 'is held'."
+      },
+      {
+        id: 7,
+        part: 2,
+        options: { A: "was raising", B: "had raised", C: "has raised", D: "raised" },
+        correct: "D",
+        explanation: "Dấu hiệu 'Last year' diễn tả hành động đã xảy ra và kết thúc trong quá khứ -> dùng thì Quá khứ đơn 'raised'."
+      },
+      {
+        id: 8,
+        part: 2,
+        options: { A: "many", B: "a few", C: "much", D: "a little" },
+        correct: "C",
+        explanation: "Danh từ phía sau là 'generosity and enthusiasm' (không đếm được) và đi sau 'so' (so much + N không đếm được: rất nhiều)."
+      },
+      {
+        id: 9,
+        part: 2,
+        options: { A: "in", B: "on", C: "at", D: "with" },
+        correct: "A",
+        explanation: "Cụm giới từ cố định: participate in = take part in (tham gia vào)."
+      },
+      {
+        id: 10,
+        part: 2,
+        options: { A: "hand out", B: "give up", C: "put off", D: "take after" },
+        correct: "A",
+        explanation: "Cụm động từ: 'hand out' = phát, phân phát (bữa ăn miễn phí và đồ dùng học tập)."
+      }
+    ];
+
+    let state = {
+      hoTen: "",
+      lop: "",
+      started: false,
+      submitted: false,
+      startTime: null,
+      answers: {},
+      soLanRoiManHinh: 0
+    };
+
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-warning");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4000);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.started && !state.submitted) {
+        state.soLanRoiManHinh += 1;
+        saveState();
+        updateLeaveCounterUI();
+      } else if (!document.hidden && state.started && !state.submitted) {
+        showToast(`⚠️ Cảnh báo: Hệ thống đã ghi nhận bạn rời màn hình thi (${state.soLanRoiManHinh} lần)!`);
+      }
+    });
+
+    function updateLeaveCounterUI() {
+      const badge = document.getElementById("leave-counter");
+      if (badge) {
+        badge.textContent = `Rời màn hình: ${state.soLanRoiManHinh}`;
+      }
+    }
+
+    function renderExamUI() {
+      document.getElementById("display-student-info").textContent = `${state.hoTen} - ${state.lop}`;
+      updateLeaveCounterUI();
+
+      const navContainer = document.getElementById("question-nav");
+      navContainer.innerHTML = "";
+      QUESTIONS.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (state.answers[q.id] ? " answered" : "");
+        btn.id = `nav-btn-${q.id}`;
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          const target = document.getElementById(`q-card-${q.id}`);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        };
+        navContainer.appendChild(btn);
+      });
+
+      const part1Container = document.getElementById("questions-part-1");
+      const part2Container = document.getElementById("questions-part-2");
+      part1Container.innerHTML = "";
+      part2Container.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${q.id}`;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = `Question ${q.id}:`;
+        card.appendChild(title);
+
+        const optionsList = document.createElement("div");
+        optionsList.className = "options-list";
+
+        ["A", "B", "C", "D"].forEach((letter) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (state.answers[q.id] === letter ? " selected" : "");
+          btn.dataset.qid = q.id;
+          btn.dataset.letter = letter;
+
+          btn.innerHTML = `
+            <span class="option-letter">${letter}</span>
+            <span>${q.options[letter]}</span>
+          `;
+
+          btn.onclick = () => selectOption(q.id, letter);
+          optionsList.appendChild(btn);
+        });
+
+        card.appendChild(optionsList);
+
+        if (q.part === 1) {
+          part1Container.appendChild(card);
+        } else {
+          part2Container.appendChild(card);
+        }
+      });
+    }
+
+    function selectOption(questionId, letter) {
+      if (state.submitted) return;
+      state.answers[questionId] = letter;
+      saveState();
+
+      const card = document.getElementById(`q-card-${questionId}`);
+      const buttons = card.querySelectorAll(".option-btn");
+      buttons.forEach((btn) => {
+        if (btn.dataset.letter === letter) {
+          btn.classList.add("selected");
+        } else {
+          btn.classList.remove("selected");
+        }
+      });
+
+      const navBtn = document.getElementById(`nav-btn-${questionId}`);
+      if (navBtn) navBtn.classList.add("answered");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      function updateTimer() {
+        const elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
+        const remaining = EXAM_DURATION_SECONDS - elapsedSeconds;
+
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById("timer-display").textContent = "00:00";
+          submitExam(true);
+          return;
+        }
+
+        const mins = Math.floor(remaining / 60);
+        const secs = remaining % 60;
+        const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        const timerEl = document.getElementById("timer-display");
+        timerEl.textContent = formatted;
+
+        if (remaining <= 120) {
+          timerEl.classList.remove("safe");
+        } else {
+          timerEl.classList.add("safe");
+        }
+      }
+
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function submitExam(isAutoTimeout = false) {
+      if (state.submitted) return;
+
+      if (!isAutoTimeout) {
+        const answeredCount = Object.keys(state.answers).length;
+        const msg = answeredCount < QUESTIONS.length
+          ? `Bạn mới làm ${answeredCount}/${QUESTIONS.length} câu. Bạn có chắc chắn muốn nộp bài không?`
+          : "Bạn đã hoàn thành tất cả câu hỏi. Xác nhận nộp bài?";
+        if (!confirm(msg)) return;
+      }
+
+      state.submitted = true;
+      saveState();
+      if (timerInterval) clearInterval(timerInterval);
+
+      let soCauDung = 0;
+      const chiTietArray = [];
+
+      QUESTIONS.forEach((q) => {
+        const userAns = state.answers[q.id] || "Trống";
+        const isCorrect = userAns === q.correct;
+        if (isCorrect) soCauDung++;
+        chiTietArray.push(`C${q.id}:${userAns}(${isCorrect ? "Đ" : "S-" + q.correct})`);
+      });
+
+      const diem = Number(((soCauDung / QUESTIONS.length) * 10).toFixed(1));
+      const chiTiet = chiTietArray.join(" | ");
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("final-score").textContent = `${diem} / 10`;
+      document.getElementById("final-summary").textContent =
+        `${state.hoTen} (${state.lop}) • Đúng ${soCauDung}/${QUESTIONS.length} câu • Rời màn hình: ${state.soLanRoiManHinh} lần`;
+
+      renderReview();
+
+      const payload = {
+        hoTen: state.hoTen,
+        lop: state.lop,
+        diem: diem,
+        soCauDung: soCauDung,
+        soLanRoiManHinh: state.soLanRoiManHinh,
+        chiTiet: chiTiet
+      };
+
+      sendToGoogleSheets(payload);
+    }
+
+    function sendToGoogleSheets(payload) {
+      const statusEl = document.getElementById("sync-status");
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          statusEl.textContent = "✅ Đã gửi kết quả thành công về bảng điểm GV Đặng Thanh Bình!";
+          statusEl.style.background = "rgba(22, 163, 74, 0.85)";
+        })
+        .catch((err) => {
+          console.error(err);
+          statusEl.textContent = "⚠️ Lỗi mạng khi gửi tự động. Hãy chụp màn hình kết quả này gửi GV!";
+          statusEl.style.background = "rgba(220, 38, 38, 0.85)";
+        });
+    }
+
+    function renderReview() {
+      const container = document.getElementById("review-container");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.correct;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+
+        const userText = userAns ? `${userAns}. ${q.options[userAns]}` : "Chưa chọn đáp án";
+        const correctText = `${q.correct}. ${q.options[q.correct]}`;
+
+        item.innerHTML = `
+          <div style="font-weight: 800; font-size: 16px; margin-bottom: 6px; color: ${isCorrect ? "#15803d" : "#b91c1c"};">
+            Question ${q.id}: ${isCorrect ? "✓ Chính xác" : "✗ Chưa đúng"}
+          </div>
+          <div style="font-size: 14.5px; margin-bottom: 4px;">
+            <strong>Bạn chọn:</strong> ${userText}
+          </div>
+          ${!isCorrect ? `<div style="font-size: 14.5px; color: #15803d;"><strong>Đáp án đúng:</strong> ${correctText}</div>` : ""}
+          <div class="explanation-box">
+            <strong>💡 Giải thích:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById("student-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hoTen = document.getElementById("student-name").value.trim();
+      const lop = document.getElementById("student-class").value.trim().toUpperCase();
+
+      if (!hoTen || !lop) {
+        alert("Vui lòng nhập đầy đủ Họ và Tên và Lớp!");
+        return;
+      }
+
+      state.hoTen = hoTen;
+      state.lop = lop;
+      state.started = true;
+      state.submitted = false;
+      state.startTime = Date.now();
+      state.answers = {};
+      state.soLanRoiManHinh = 0;
+      saveState();
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      renderExamUI();
+      startTimer();
+    });
+
+    document.getElementById("submit-exam-btn").addEventListener("click", () => {
+      submitExam(false);
+    });
+
+    document.getElementById("reset-exam-btn").addEventListener("click", () => {
+      if (confirm("Xóa bài làm hiện tại để bắt đầu lượt thi mới?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (state.started && !state.submitted) {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.remove("hidden");
+        renderExamUI();
+        startTimer();
+        showToast("🔄 Đã khôi phục bài làm nháp trước đó của bạn!");
+      } else if (state.submitted) {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        let soCauDung = 0;
+        QUESTIONS.forEach((q) => {
+          if (state.answers[q.id] === q.correct) soCauDung++;
+        });
+        const diem = Number(((soCauDung / QUESTIONS.length) * 10).toFixed(1));
+        document.getElementById("final-score").textContent = `${diem} / 10`;
+        document.getElementById("final-summary").textContent =
+          `${state.hoTen} (${state.lop}) • Đúng ${soCauDung}/${QUESTIONS.length} câu • Rời màn hình: ${state.soLanRoiManHinh} lần`;
+        document.getElementById("sync-status").textContent = "✅ Bài thi đã được nộp và lưu trữ.";
+        renderReview();
+      }
+    });
+  </script>
+</body>
+</html>
